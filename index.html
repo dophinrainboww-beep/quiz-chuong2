@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Chương 2 — Vận dụng quan điểm lý thuyết trong nghiên cứu XHH lao động — Xã hội học lao động</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: #f2f5fa; color: #1c2733; min-height: 100vh; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 16px; }
+  header { text-align: center; padding: 22px 10px 8px; }
+  header h1 { font-size: 22px; color: #1f3b63; }
+  header p { color: #5a6b80; font-size: 14px; margin-top: 6px; }
+  .card { background: #fff; border-radius: 14px; box-shadow: 0 2px 10px rgba(31,59,99,.08); padding: 20px; margin-top: 14px; }
+  .btn { display: inline-block; border: none; cursor: pointer; background: #1f6fd6; color: #fff; font-size: 16px; font-weight: 600; padding: 12px 22px; border-radius: 10px; }
+  .btn:hover { background: #185cb4; }
+  .btn.ghost { background: #e8eef7; color: #1f3b63; }
+  .btn.ghost:hover { background: #d7e2f2; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .spread { justify-content: space-between; }
+  label.opt-mode { display: flex; gap: 8px; align-items: center; background: #f2f5fa; border: 2px solid #dbe4f0; border-radius: 10px; padding: 12px 14px; cursor: pointer; flex: 1; min-width: 200px; }
+  label.opt-mode input { accent-color: #1f6fd6; width: 18px; height: 18px; }
+  .chk { display: flex; gap: 8px; align-items: center; font-size: 15px; cursor: pointer; }
+  .chk input { accent-color: #1f6fd6; width: 18px; height: 18px; }
+  .progress { height: 10px; background: #e3eaf4; border-radius: 6px; overflow: hidden; margin: 10px 0 4px; }
+  .progress > div { height: 100%; background: #1f6fd6; width: 0%; transition: width .25s; }
+  .meta { font-size: 14px; color: #5a6b80; display: flex; justify-content: space-between; }
+  .qtext { font-size: 18px; font-weight: 700; line-height: 1.45; margin: 12px 0 16px; }
+  .answers { display: grid; gap: 10px; }
+  .ans { text-align: left; width: 100%; background: #f7f9fc; border: 2px solid #dbe4f0; border-radius: 10px; padding: 13px 15px; font-size: 16px; cursor: pointer; line-height: 1.4; color: #1c2733; -webkit-text-fill-color: #1c2733; opacity: 1; }
+  .ans:disabled { opacity: 1; color: #1c2733; -webkit-text-fill-color: #1c2733; }
+  .ans:hover { border-color: #1f6fd6; }
+  .ans.sel { border-color: #1f6fd6; background: #e8f1fd; }
+  .ans.right { border-color: #1d9d55; background: #e5f7ec; }
+  .ans.wrong { border-color: #d63b3b; background: #fdecec; }
+  .ans .tag { font-weight: 700; margin-right: 8px; color: #1f3b63; }
+  .feedback { margin-top: 14px; font-size: 15px; padding: 12px 14px; border-radius: 10px; display: none; }
+  .feedback.ok { display: block; background: #e5f7ec; color: #146c3c; }
+  .feedback.bad { display: block; background: #fdecec; color: #9c2222; }
+  .note { margin-top: 10px; font-size: 13.5px; color: #8a6d1a; background: #fff7dd; border-radius: 8px; padding: 10px 12px; display: none; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 6px; margin-top: 12px; }
+  .grid button { border: 1.5px solid #c9d6e8; background: #fff; border-radius: 8px; padding: 8px 0; font-size: 14px; cursor: pointer; }
+  .grid button.done { background: #1f6fd6; color: #fff; border-color: #1f6fd6; }
+  .grid button.cur { outline: 3px solid #f2b01e; }
+  .grid button.bad { background: #d63b3b; border-color: #d63b3b; color: #fff; }
+  .score { text-align: center; }
+  .score .big { font-size: 44px; font-weight: 800; color: #1f3b63; }
+  .review { margin-top: 14px; }
+  .review .item { border-top: 1px solid #e3eaf4; padding: 12px 0; }
+  .review .item b { color: #1f3b63; }
+  .yours { color: #d63b3b; } .correct { color: #1d9d55; font-weight: 600; }
+  .hidden { display: none !important; }
+  .center { text-align: center; }
+  .mt { margin-top: 16px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Quiz Chương 2 — Vận dụng quan điểm lý thuyết trong nghiên cứu XHH lao động</h1>
+    <p>117 câu trắc nghiệm — làm trực tiếp trên trang này, chấm điểm ngay</p>
+  </header>
+
+  <!-- START -->
+  <div class="card" id="screen-start">
+    <h2 style="font-size:18px;margin-bottom:12px;">Chọn chế độ làm bài</h2>
+    <div class="row">
+      <label class="opt-mode"><input type="radio" name="mode" value="practice" checked>
+        <span><b>Luyện tập</b><br><small>Biết đúng/sai ngay sau mỗi câu</small></span></label>
+      <label class="opt-mode"><input type="radio" name="mode" value="exam">
+        <span><b>Thi thử</b><br><small>Làm hết 117 câu, nộp bài mới chấm (tối đa 117 phút)</small></span></label>
+    </div>
+    <div class="row mt">
+      <label class="chk"><input type="checkbox" id="shuffleQ"> Trộn thứ tự câu hỏi</label>
+      <label class="chk"><input type="checkbox" id="shuffleA"> Trộn thứ tự đáp án</label>
+    </div>
+    <div class="center mt">
+      <button class="btn" onclick="startQuiz()">Bắt đầu làm bài</button>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="card hidden" id="screen-quiz">
+    <div class="meta"><span id="counter">Câu 1/117</span><span id="timer"></span><span id="scoreLive"></span></div>
+    <div class="progress"><div id="bar"></div></div>
+    <div class="qtext" id="qtext"></div>
+    <div class="answers" id="answers"></div>
+    <div class="feedback" id="feedback"></div>
+    <div class="note" id="qnote"></div>
+    <div class="row spread mt">
+      <button class="btn ghost" id="btnPrev" onclick="go(-1)">← Câu trước</button>
+      <button class="btn ghost" id="btnGrid" onclick="toggleGrid()">Danh sách câu</button>
+      <button class="btn" id="btnNext" onclick="go(1)">Câu tiếp →</button>
+    </div>
+    <div class="grid hidden" id="grid"></div>
+    <div class="center mt">
+      <button class="btn hidden" id="btnSubmit" onclick="submitQuiz()">Nộp bài &amp; xem kết quả</button>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div class="card hidden" id="screen-result">
+    <div class="score">
+      <div class="big" id="finalScore">0/117</div>
+      <p id="finalMsg" style="margin-top:6px;color:#5a6b80;"></p>
+    </div>
+    <div class="row center mt" style="justify-content:center;">
+      <button class="btn" onclick="location.reload()">Làm lại từ đầu</button>
+      <button class="btn ghost hidden" id="btnRetryWrong" onclick="retryWrong()">Làm lại các câu sai</button>
+    </div>
+    <div class="review" id="review"></div>
+  </div>
+</div>
+
+<script>
+const DATA = [{"n": 68, "q": "Chuyển dịch cơ cấu lao động được hiểu là gì?", "options": {"A": "Sự thay đổi theo không gian và thời gian tổng số lao động", "B": "Sự thay đổi tăng giảm theo không gian và thời gian tổng số lao động", "C": "Sự thay đổi tăng hoặc giảm theo không gian và thời gian từng bộ phận của tổng số lao động", "D": "Cả 3 phương án đều đúng"}, "answer": "C"}, {"n": 69, "q": "Chuyển dịch cơ cấu lao động diễn ra theo mấy hướng?", "options": {"A": "1", "B": "2", "C": "3", "D": "4"}, "answer": "B"}, {"n": 71, "q": "Chuyển dịch cơ cấu lao động có đặc điểm gì?", "options": {"A": "Tính khách quan", "B": "Tính chủ quan", "C": "Tính quy luật", "D": "Tính lịch sử"}, "answer": "A"}, {"n": 72, "q": "Có mấy loại hình chuyển dịch cơ cấu lao động?", "options": {"A": "2", "B": "3", "C": "4", "D": "5"}, "answer": "B"}, {"n": 75, "q": "Phân công lao dộng được hiểu là gì?", "options": {"A": "Sự phân chia xã hội thành các ngành nghề khác nhau của nền sản xuất xã hội", "B": "Sự phân chia lao động xã hội thành các vùng khác nhau của nền sản xuất xã hội", "C": "Sự phân chia lao động xã hội thành các ngành nghề khác nhau của nền sản xuất xã hội", "D": "Sự phân chia lao động quốc gia thành các ngành nghề khác nhau của nền sản xuất xã hội"}, "answer": "C"}, {"n": 81, "q": "Theo quan điểm của K.Marx và Engels trong tác phẩm \"Hệ tư tưởng Đức\" thì phân công lao động đầu tiên là gì?", "options": {"A": "Phân công lao động giữa chủ và thợ", "B": "Phân công lao động giữa đàn ông và đàn bà trong việc sinh đẻ", "C": "Phân công lao động trong các ngành nghề sản xuất", "D": "Phân công lao động theo vùng miền"}, "answer": "B"}, {"n": 82, "q": "Lao động tái sản xuất có mấy loại?", "options": {"A": "2", "B": "3", "C": "4", "D": "5"}, "answer": "A"}, {"n": 85, "q": "Lực lượng lao động ở Việt Nam hiện nay được đánh giá là đang ở thời kỳ nào?", "options": {"A": "Cơ cấu dân số trẻ", "B": "Cơ cấu dân số vàng", "C": "Cơ cấu dân số già", "D": "Cả ba phương án đều sai"}, "answer": "B"}, {"n": 90, "q": "Đặc điểm của di chuyển lao động tại chỗ là gì?", "options": {"A": "Không có sự di chuyển về nơi sinh sống", "B": "Làm thay đổi cơ cấu dân số", "C": "Làm thay đổi mật độ dân số", "D": "Cả 3 phương án đều đúng"}, "answer": "A"}, {"n": 92, "q": "Sự di chuyển lao động về mặt không gian thì gọi là gì?", "options": {"A": "Di chuyển lao động tại chỗ", "B": "Di chuyển lao động kèm theo sự di cư", "C": "Di chuyển lao động theo thời gian", "D": "Cả 3 phương án đều đúng"}, "answer": "B"}, {"n": 95, "q": "Có thể hiểu \"chảy máu chất xám\" là hiện tượng mang tính gì?", "options": {"A": "Tính địa phương", "B": "Tính toàn cầu", "C": "Tính khu vực", "D": "Tính quốc gia"}, "answer": "B"}, {"n": 100, "q": "Việc làm thuộc lĩnh vực nào sau đây?", "options": {"A": "Tôn giáo", "B": "Văn hóa", "C": "Kinh tế - xã hội", "D": "Chính trị"}, "answer": "C"}, {"n": 103, "q": "Có mấy loại hình tạo việc làm?", "options": {"A": "2", "B": "3", "C": "4", "D": "5"}, "answer": "A"}, {"n": 104, "q": "Ý nghĩa của tạo việc làm?", "options": {"A": "Gây lãng phí nguồn nhân lực", "B": "Giảm tình trạng thất nghiệp", "C": "Tăng tệ nạn xã hội", "D": "Giảm nguồn thu nhập"}, "answer": "B"}, {"n": 106, "q": "Điền vào chỗ trống các từ còn thiếu trong định nghĩa sau: “Chuyển dịch cơ cấu lao động là sự thay đổi ……… hoặc ……….. của từng bộ phận trong tổng số lao động theo một không gian và khoảng thời gian nào đó”", "options": {"A": "Ít - nhiều", "B": "Tăng - giảm", "C": "Số lượng - chất lượng", "D": "Tích cực - tiêu cực"}, "answer": "B"}, {"n": 70, "q": "Chuyển dịch cơ cấu lao động theo hướng thay đổi số lượng lao động giữa các vùng, ngành, thay đổi về trình độ học vấn và chuyên môn của lao động được gọi là gì?", "options": {"A": "Số lượng lao động", "B": "Chất lượng lao động", "C": "Cung lao động", "D": "Cầu lao động"}, "answer": "B"}, {"n": 107, "q": "Số lao động trong quá trình chuyển dịch cơ cấu lao động hiện nay diễn ra như thế nào?", "options": {"A": "Số lao động các ngành công nghiệp và dịch vụ tăng", "B": "Số lao động ngành công nghiệp giảm", "C": "Số lao động ngành nông nghiệp tăng", "D": "Số lao động ngành dịch vụ giảm"}, "answer": "A"}, {"n": 79, "q": "Việc phân chia cấp bậc đào tạo (học vấn, chuyên môn, tay nghề…) để căn cứ vào đó sắp xếp công việc cho phù hợp thì gọi là loại hình chuyển dịch cơ cấu lao động gì?", "options": {"A": "Chuyển dịch cơ cấu lao động theo vùng/lãnh thổ", "B": "Chuyển dịch cơ cấu lao động theo ngành sản xuất", "C": "Chuyển dịch cơ cấu lao động theo trình độ học vấn", "D": "Cả 3 phương án đều đúng"}, "answer": "C"}, {"n": 73, "q": "Hình thức thay đổi công việc diễn ra trong một khoảng thời gian và từ nước này đến nước khác thì được gọi là gì?", "options": {"A": "Chuyển dịch cơ cấu lao động trong khu vực vùng", "B": "Chuyển dịch cơ cấu lao động trong phạm vi quốc gia", "C": "Chuyển dịch cơ cấu lao động ra nước ngoài làm việc", "D": "Cả 3 phương án đều đúng"}, "answer": "C"}, {"n": 74, "q": "Việc chuyển đổi cơ cấu ngành kinh tế từ dạng này sang dạng khác phù hợp với sự phát triển của phân công lao động xã hội và phù hợp với sự phát triển của lực lượng sản xuất thì được gọi là gì?", "options": {"A": "Chuyển dịch cơ cấu lao động theo vùng/lãnh thổ", "B": "Chuyển dịch cơ cấu lao động theo ngành sản xuất", "C": "Chuyển dịch cơ cấu lao động theo trình độ học vấn", "D": "Cả 3 phương án đều đúng"}, "answer": "B"}, {"n": 76, "q": "Những yếu tố nào được xem là ảnh hưởng đến chuyển dịch cơ cấu lao động?", "options": {"A": "Chính sách của người lao động", "B": "Trình độ giáo dục và đào tạo của người lao động", "C": "Độ tuổi của người lao động", "D": "Cả 3 phương án đều đúng"}, "answer": "B"}, {"n": 108, "q": "Cơ cấu lao động phân theo khu vực/lãnh thổ ở nước ta có đặc điểm gì?", "options": {"A": "Tỉ trọng lao động ở khu vực nông thôn thấp hơn thành thị", "B": "Tỉ trọng lao động ở khu vực nông thôn cao hơn thành thị", "C": "Tỉ trọng lao động ở hai khu vực tương đương nhau", "D": "Tỉ trọng lao động ở khu vực nông thôn tăng, ở khu vực thành thị giảm"}, "answer": "B"}, {"n": 109, "q": "Chuyển dịch cơ cấu lao động theo ngành kinh tế, theo hình thức sở hữu được gọi là gì?", "options": {"A": "Số lượng lao động", "B": "Chất lượng lao động", "C": "Cung lao động", "D": "Cầu lao động"}, "answer": "D"}, {"n": 110, "q": "Chuyển dịch cơ cấu lao động biểu hiện điều gì?", "options": {"A": "Văn hóa của một quốc gia", "B": "Mức độ phát triển của một quốc gia", "C": "Mức sống của một quốc gia", "D": "Trình độ học vấn của một quốc gia"}, "answer": "B"}, {"n": 111, "q": "Vì sao nói nhìn vào chuyển dịch cơ cấu lao động có thể thấy mức độ phát triển của nền kinh tế quốc gia?", "options": {"A": "Vì chuyển dịch cơ cấu lao động giúp nâng cao chất lượng đời sống tinh thần", "B": "Vì chuyển dịch cơ cấu lao động cải thiện mối quan hệ lao động", "C": "Vì chuyển dịch cơ cấu lao động giúp phát triển hợp lý, đồng đều giữa các ngành kinh tế, các thành phần kinh tế và các vùng kinh tế", "D": "Cả 3 phương án đều đúng"}, "answer": "C"}, {"n": 112, "q": "Chuyển dịch cơ cấu lao động theo ngành sản xuất hiện nay diễn ra còn chậm là do những nguyên nhân sau đây, ngoại trừ nguyên nhân nào?", "options": {"A": "Thu hút sự đầu tư của các tổ chức, cá nhân và doanh nghiệp cho sự phát triển kinh tế của vùng/khu vực", "B": "Các vùng nông thôn, miền núi, vùng sâu vùng xa chuyển chậm sang sản xuất hàng hóa", "C": "Tỷ lệ lao động ở độ tuổi lao động cao", "D": "Tỷ lệ lao động qua đào tạo thấp"}, "answer": "A"}, {"n": 113, "q": "Mong muốn có được công việc với mức lương cao hơn là yếu tố gì ảnh hưởng đến chuyển dịch cơ cấu lao động?", "options": {"A": "Giới tính của người lao động", "B": "Độ tuổi của người lao động", "C": "Trình độ giáo dục và đào tạo của người lao động", "D": "Thu nhập của người lao động"}, "answer": "D"}, {"n": 94, "q": "Hình thức nào không được coi là di dân?", "options": {"A": "Di dân ngắn hạn", "B": "Di dân dài hạn", "C": "Di dân mùa vụ", "D": "Du lịch"}, "answer": "D"}, {"n": 115, "q": "Ảnh hưởng lớn nhất của quá trình di chuyển lao động tới sự phát triển kinh tế là gì?", "options": {"A": "Mở rộng thị trường tiêu thụ hàng hóa", "B": "Tăng tỉ lệ lực lượng lao động có chuyên môn kĩ thuật", "C": "Tác động tới quá trình chuyển dịch cơ cấu kinh tế", "D": "Tăng cường thu hút đầu tư cơ cấu kinh tế"}, "answer": "C"}, {"n": 116, "q": "Việc xã hội phân chia thành các giai cấp, các tầng lớp khác nhau và có sự khác biệt nhau về thu nhập, mức sống, tài sản,… được gọi là gì?", "options": {"A": "Mối quan hệ cung - cầu lao động", "B": "Phân hóa giàu nghèo", "C": "Bất bình đẳng giới", "D": "Sự khác biệt về trình độ học vấn"}, "answer": "B"}, {"n": 86, "q": "Thời kỳ \"cơ cấu dân số vàng\" thì số lượng nhóm dân số trong độ tuổi lao động như thế nào?", "options": {"A": "Bị thiếu hụt nam giới", "B": "Bị thiếu hụt lực lượng lao động tay nghề cao", "C": "Nhóm dân số phụ thuộc cao hơn nhóm dân số trong độ tuổi lao động", "D": "Nhóm dân số trong độ tuổi lao động cao hơn nhiều lần so với nhóm dân số phụ thuộc"}, "answer": "D"}, {"n": 117, "q": "Việc phân công, sắp xếp lực lượng lao động vào các ngành, các lĩnh vực sản xuất khác nhau tạo nên sự chuyên môn hóa sản thành những ngành nghề khác nhau được gọi là gì?", "options": {"A": "Di chuyển lao động", "B": "Phân công lao động", "C": "Quan hệ lao động", "D": "Thị trường lao động"}, "answer": "B"}, {"n": 119, "q": "Sự thiệt thòi của con em các gia đình trong xã hội có sự phân hóa giàu nghèo rõ nét là gì?", "options": {"A": "Thua thiệt về kinh tế và vật chất", "B": "Thua thiệt trong tiếp cận các giá trị tinh thần", "C": "Thua thiệt trong tiếp cận các dịch vụ văn hóa và phát minh mới", "D": "Cả 3 phương án đều đúng"}, "answer": "D"}, {"n": 120, "q": "Yếu tố vượt qua rào cản biên giới quốc gia, khu vực và có giá trị mang tính quốc tế ảnh hưởng tới phân công lao động được gọi là gì?", "options": {"A": "Xu thế toàn cầu hóa", "B": "Phân hóa giàu nghèo", "C": "Lưu thông hàng hóa", "D": "Bế quan tỏa cảng"}, "answer": "A"}, {"n": 77, "q": "Theo quan điểm macxit, phân công lao động là nguồn gốc của vấn đề gì?", "options": {"A": "Bất bình đẳng xã hội", "B": "Bình đẳng xã hội", "C": "Tiến bộ xã hội", "D": "Công bằng xã hội"}, "answer": "A"}, {"n": 83, "q": "Tái sản xuất sức lao động bao gồm hai mặt nào?", "options": {"A": "Hiệu quả và chất lượng", "B": "Cơ cấu và chất lượng", "C": "Số lượng và cơ cấu", "D": "Số lượng và chất lượng"}, "answer": "D"}, {"n": 78, "q": "Ý nghĩa của phân công lao động là gì?", "options": {"A": "Tăng năng suất lao động", "B": "Tạo ra sự hợp tác lao động", "C": "Tạo ra sự đoàn kết xã hội", "D": "Cả 3 phương án đều đúng"}, "answer": "D"}, {"n": 80, "q": "Phân công lao động dựa trên những sự khác biệt giữa lao động nam và nữ được gọi là gì?", "options": {"A": "Phân công lao động theo giới", "B": "Phân công lao động theo độ tuổi", "C": "Phân công lao động theo trình độ học vấn", "D": "Phân công lao động theo vùng miền"}, "answer": "A"}, {"n": 121, "q": "Quá trình phân công lao động ở Việt Nam diễn ra như thế nào?", "options": {"A": "Lực lượng lao động dồi dào", "B": "Nhiều ngành nghề thủ công/truyền thống bị mai một hoặc mất đi", "C": "Máy móc thay thế nhiều cho sức lao động nên dẫn đến nhiều lao động bị đào thải", "D": "Cả 3 phương án đều đúng"}, "answer": "D"}, {"n": 122, "q": "Xu hướng phân công lao động ở Việt Nam theo quy luật nào của thị trường lao động nói chung?", "options": {"A": "Tăng tỷ lệ lao động nông nghiệp", "B": "Giảm tỷ lệ lao động công nghiệp", "C": "Tăng tỷ lệ lao động trong các ngành sản xuất phi vật chất", "D": "Giảm tỷ lệ lao động trí óc"}, "answer": "C"}, {"n": 123, "q": "Định kiến giới đưa đến những rào cản nào đối với phụ nữ trong phân công lao động?", "options": {"A": "Cơ hội tiếp cận học tập, đào tạo chuyên môn trình độ cao không nhiều", "B": "Cơ hội thăng tiến nghề nghiệp cao", "C": "Nắm giữ nhiều vị trí, chức vụ quan trọng và chủ chốt", "D": "Tỷ lệ lao động nữ có việc làm cao hơn nam giới"}, "answer": "A"}, {"n": 124, "q": "Mặt tích cực của xu thế toàn cầu hóa trong phân công lao động là gì?", "options": {"A": "Tăng phân hóa giàu nghèo", "B": "Đem lại chuyển biến rõ rệt trong cơ cấu lao động", "C": "Biến đổi bản sắc văn hóa dân tộc", "D": "Chảy máu chất xám"}, "answer": "B"}, {"n": 125, "q": "Mặt tiêu cực của xu thế toàn cầu hóa trong phân công lao động là gì?", "options": {"A": "Phát triển lực lượng sản xuất", "B": "Đem lại chuyển biến rõ rệt trong cơ cấu lao động", "C": "Biến đổi bản sắc văn hóa dân tộc", "D": "Tạo ra tính cạnh tranh và hiệu quả kinh tế"}, "answer": "C"}, {"n": 126, "q": "Vì sao phụ nữ thường bị giới hạn trong việc lựa chọn nghề nghiệp?", "options": {"A": "Vì gánh nặng lao động gia đình", "B": "Vì thiên chức sinh con và làm mẹ", "C": "Vì định kiến giới dẫn đến sự phân biệt đối với phụ nữ", "D": "Cả 3 phương án đều đúng"}, "answer": "D"}, {"n": 127, "q": "Nam giới sản xuất tinh trùng cho quá trình thụ thai thì phụ nữ mang thai, sinh con và cho con bú bằng sữa mẹ thì gọi là hình thức lao động tái sản xuất gì?", "options": {"A": "Lao động tái sản xuất sức lao động", "B": "Lao động tái sản xuất thu nhập", "C": "Lao động tái sản xuất sinh học", "D": "Lao động tái sản xuất của cải vật chất"}, "answer": "C"}, {"n": 128, "q": "Theo Tổ chức lao động thế giới ILO thì \"tỷ lệ nữ ở Việt Nam tham gia vào lực lượng lao động\" như thế nào?", "options": {"A": "Một trong những nước có tỷ lệ nữ tham gia vào lực lượng lao động thấp hơn nam giới", "B": "Một trong những nước có tỷ lệ nữ tham gia vào lực lượng lao động cao hơn nam giới", "C": "Một trong những nước có tỷ lệ nữ tham gia vào lực lượng lao động thấp nhất thế giới", "D": "Một trong những nước có tỷ lệ nữ tham gia vào lực lượng lao động nhiều trên thế giới"}, "answer": "D"}, {"n": 129, "q": "Với sự thay đổi mạnh mẽ về tư tưởng đối với phụ nữ, phụ nữ hiện đại khi tham gia vào lực lượng lao động đã được đánh giá cao về vị thế và vai trò thông qua thuật ngữ nào?", "options": {"A": "Người đàn bà thép", "B": "Phái yếu", "C": "Người phụ nữ của gia đình", "D": "Bà nội trợ"}, "answer": "A"}, {"n": 130, "q": "So với nam giới, khi tham gia vào lực lượng lao động phụ nữ thường gặp những vấn đề gì?", "options": {"A": "Lương cao hơn nam giới", "B": "Thường làm công việc trí óc nhiều hơn nam giới", "C": "Lương thấp và công việc nặng nhọc", "D": "Thuận lợi trong tìm việc và thăng tiến"}, "answer": "C"}, {"n": 131, "q": "Lực lượng lao động ở Việt Nam hiện nay chủ yếu tập trung khu vực nào?", "options": {"A": "Khu vực nông thôn (GPT)", "B": "Khu vực thành phố", "C": "Khu vực ven đô", "D": "Khu vực ngoại thành"}, "answer": "C"}, {"n": 132, "q": "Vì sao khu vực thành thị ngày càng thu hút lực lượng lao động?", "options": {"A": "Nhiều tài nguyên thiên nhiên", "B": "Môi trường sống trong lành, sạch sẽ", "C": "Đất đai rộng lớn", "D": "Có nhiều khu/ngành/tổ chức kinh tế trọng điểm và phát triển"}, "answer": "D"}, {"n": 133, "q": "Sự phân công lao động giữa các vùng/miền thể hiện như thế nào?", "options": {"A": "Rất đồng đều giữa các vùng miền", "B": "Tập trung nhiều ở các vùng miền núi", "C": "Có sự phân bổ không đồng đều", "D": "Tập trung nhiều ở các vùng hải đảo, biên giới"}, "answer": "C"}, {"n": 134, "q": "Lao động thường phân bổ nhiều nhất ở vùng nào?", "options": {"A": "Tây Nguyên", "B": "Các đồng bằng sông Hồng, đồng bằng sông Cửu Long, duyên hải miền Trung", "C": "Miền núi phía Bắc", "D": "Hải đảo"}, "answer": "B"}, {"n": 135, "q": "Di chuyển lao động tại chỗ được xem là phương thức di chuyển cơ cấu lao động như thế nào?", "options": {"A": "Nhiều thách thức nhất", "B": "Nhiều thuận lợi nhất", "C": "Tích cực nhất", "D": "Hạn chế nhất"}, "answer": "C"}, {"n": 136, "q": "Biểu hiện nào dưới đây thể hiện rõ rệt nhất về sức ép của gia tăng dân số nhanh đến chất lượng cuộc sống?", "options": {"A": "Cạn kiệt tài nguyên", "B": "Ô nhiễm môi trường.", "C": "Giảm tốc độ phát triển kinh tế", "D": "Giảm GDP bình quân đầu người"}, "answer": "D"}, {"n": 89, "q": "Hình thức di chuyển của lao động nông nghiệp sang các ngành kinh tế khác ngay trong địa bàn nông thôn thì gọi là gì?", "options": {"A": "Di chuyển lao động kèm theo sự di cư", "B": "Di chuyển lao động tại chỗ", "C": "Di chuyển lao động giữa các công ty", "D": "Xuất khẩu lao động"}, "answer": "B"}, {"n": 137, "q": "Sự di chuyển lao động nào làm giảm quy mô và cơ cấu của nguồn lao động nơi đi nhưng lại làm tăng quy mô và cơ cấu của nguồn lao động nơi đến?", "options": {"A": "Di chuyển lao động trong cùng khu vực thôn/xóm", "B": "Di chuyển lao động trong cùng khu vực phường/xã", "C": "Di chuyển lao động trong cùng khu vực thị xã/thành phố", "D": "Di chuyển lao động từ tỉnh này sang tỉnh khác"}, "answer": "D"}, {"n": 138, "q": "Luồng di chuyển lao động nào chiếm tỷ trọng cao nhất?", "options": {"A": "Luồng di chuyển từ nông thôn đến thành thị", "B": "Luồng di chuyển từ thành thị đến nông thôn", "C": "Luồng di chuyển từ nông thôn đến nông thôn", "D": "Luồng di chuyển từ thành thị đến thành thị"}, "answer": "A"}, {"n": 98, "q": "Ảnh hưởng tích cực của \"chảy máu chất xám\" là gì?", "options": {"A": "Giảm tải sự đầu tư vào giáo dục cho trẻ em", "B": "Người lao động ở nước ngoài là cầu nối cho các hợp đồng, đầu tư giữa ngoại quốc và bản xử", "C": "Giảm tải đi nguồn nhân lực chất lượng cao", "D": "Phát sinh nhiều vấn đề và bất ổn xã hội"}, "answer": "B"}, {"n": 99, "q": "Ảnh hưởng tiêu cực của \"chảy máu chất xám\" là gì?", "options": {"A": "Mất đi một nguồn vốn nhân lực chất lượng cao", "B": "Kiều bào ở nước ngoài gửi ngoại hối về quê làm tăng vốn để đầu tư và chi dùng", "C": "Người lao động ở nước ngoài là cầu nối cho các hợp đồng, đầu tư giữa ngoại quốc và bản xử", "D": "Chuyển tải các giá trị văn hóa và kiến thức từ nước ngoài vào bản xứ"}, "answer": "A"}, {"n": 139, "q": "Lao động di cư chủ yếu rơi vào độ tuổi nào?", "options": {"A": "Trẻ em", "B": "Độ tuổi dưới 30", "C": "Người cao tuổi", "D": "Cả 3 phương án đều đúng"}, "answer": "B"}, {"n": 140, "q": "Những vùng kinh tế trọng điểm thu hút lao động đến thường là vùng nào?", "options": {"A": "Vùng nông thôn", "B": "Vùng có cơ sở hạ tầng chưa phát triển", "C": "Vùng tập trung các thành phố lớn và có nhiều cơ hội việc làm", "D": "Cả 3 phương án đều đúng"}, "answer": "C"}, {"n": 142, "q": "Đâu không phải là những tác động tích cực của quá trình di chuyển lao động kèm sự di cư?", "options": {"A": "Giải quyết được việc làm cho một lượng lớn lao động", "B": "Gặp những thuận lợi về nhà ở", "C": "Tăng thu nhập, cải thiện tài chính để giúp đỡ gia đình", "D": "Nâng cao trình độ học vấn, chuyên môn và kỹ thuật"}, "answer": "B"}, {"n": 143, "q": "Đâu không phải là những tác động tiêu cực của quá trình di chuyển lao động kèm theo sự di cư?", "options": {"A": "Tăng thu nhập, cải thiện tài chính để giúp đỡ gia đình", "B": "Gặp khó khăn về chỗ ở và điều kiện sinh hoạt", "C": "Gặp khó khăn trong thực hiện công việc cần trình độ cao", "D": "Xuất hiện nhiều tệ nạn xã hội"}, "answer": "A"}, {"n": 144, "q": "Những đối tượng nào sau đây thường có tỷ lệ bỏ việc thấp hơn?", "options": {"A": "Người mới vào nghề", "B": "Nhóm người trẻ tuổi", "C": "Người có thâm niên nghề", "D": "Cả 3 phương án đều đúng"}, "answer": "C"}, {"n": 145, "q": "Những đối tượng nào sau đây thường có tỷ lệ bỏ việc cao hơn?", "options": {"A": "Người có thâm niên nghề", "B": "Nhóm người cao tuổi", "C": "Nhóm người trẻ tuổi", "D": "Cả 3 phương án đều đúng"}, "answer": "C"}, {"n": 146, "q": "Hiện tượng \"chảy máu chất xám\" cũng là sự di chuyển lao động từ vùng kinh tế này sang vùng kinh tế khác nhưng thường được hiểu ở quy mô nào?", "options": {"A": "Quy mô giữa các cơ quan, công ty/doanh nghiệp", "B": "Quy mô giữa các quận/ huyện trong cùng một tình/thành", "C": "Quy mô giữa các tỉnh/thành phố trong nước", "D": "Quy mô giữa quốc gia này với quốc gia khác"}, "answer": "D"}, {"n": 147, "q": "Hiện tượng \"chảy máu chất xám\" hiện nay ở các nước đang phát triển có đặc điểm gì?", "options": {"A": "Dư thừa lao động phổ thông và nhân lực lao động trí thức cấp cao", "B": "Thiếu lao động phổ thông và nhân lực lao động trí thức cấp cao", "C": "Dư thưa lao động phổ thông và khan hiếm lao động trí thức cấp cao", "D": "Khan hiếm lao động phổ thông và dư thừa lao động trí thức cấp cao"}, "answer": "C"}, {"n": 148, "q": "Nguyên nhân nào được xem là lý do quan trọng nhất khiến người lao động di chuyển nơi cư trú?", "options": {"A": "Tiếp cận công nghệ và khoa học kỹ thuật", "B": "Tiếp cận các giá trị văn hóa mới", "C": "Tìm kiếm việc làm và cải thiện kinh tế", "D": "Thay đổi môi trường sống"}, "answer": "C"}, {"n": 149, "q": "Áp lực mà đô thị gặp phải khi một lượng lớn người lao động từ nông thôn di chuyển đến?", "options": {"A": "Vấn đề về nhà ở", "B": "Tăng tính năng động", "C": "Tăng trình độ học vấn", "D": "Tăng trình độ chuyên môn"}, "answer": "A"}, {"n": 150, "q": "Vấn đề nào sau đây người lao động nhập cư tự do vào đô thị thường gặp?", "options": {"A": "Có công việc ổn định", "B": "Có thu nhập ổn định", "C": "Sự lệch pha về văn hóa", "D": "Tiếp cận các dịch vụ và an sinh xã hội (giáo dục, y tế)"}, "answer": "C"}, {"n": 151, "q": "Điền vào dấu chấm những từ còn thiếu: Theo Tổ chức lao động thế giới ILO thì việc làm được hiểu là tình trạng trong đó có sự trả công bằng … hoặc … do có sự tham gia tích cực, có tính cá nhân và trực tiếp vào nỗ lực sản xuất", "options": {"A": "Vật chất - tinh thần", "B": "Tinh thần - hiện vật", "C": "Tiền - tinh thần", "D": "Tiền - hiện vật"}, "answer": "D"}, {"n": 152, "q": "Điền vào dấu chấm từ còn thiếu: \"Theo Bộ luật lao động thì mọi hoạt động … tạo ra nguồn thu nhập, không bị pháp luật cấm đều được thừa nhận là việc làm\"", "options": {"A": "Sáng tạo", "B": "Lao động", "C": "Làm việc", "D": "Xây dựng"}, "answer": "B"}, {"n": 153, "q": "Ở mỗi giai đoạn phát triển kinh tế xã hội thì việc làm được hiểu như thế nào?", "options": {"A": "Khác nhau", "B": "Tương đồng nhau", "C": "Giống nhau", "D": "Cả 3 phương án đều sai"}, "answer": "A"}, {"n": 154, "q": "Khối lượng việc làm được tạo ra và vốn đầu tư có mối quan hệ như thế nào?", "options": {"A": "Tỷ lệ nghịch", "B": "Tỷ lệ thuận", "C": "Tương hỗ", "D": "Tương khắc"}, "answer": "B"}, {"n": 155, "q": "Khối lượng việc làm được tạo ra và sức lao động có mối quan hệ như thế nào?", "options": {"A": "Tỷ lệ thuận", "B": "Tỷ lệ nghịch", "C": "Tương khắc", "D": "Tương hỗ"}, "answer": "A"}, {"n": 156, "q": "Khối lượng việc làm được tạo ra và nhu cầu của thị trường có mối quan hệ như thế nào?", "options": {"A": "Tương khắc", "B": "Tương hỗ", "C": "Tỷ lệ nghich", "D": "Tỷ lệ thuận"}, "answer": "D"}, {"n": 157, "q": "Dân số và lao động có mối quan hệ như thế nào?", "options": {"A": "Quy mô dân số càng ít thì nguồn lao động càng nhiều", "B": "Quy mô dân số càng lớn thì nguồn lao động càng ít", "C": "Quy mô dân số càng lớn thì nguồn lao động càng nhiều", "D": "Quy mô dân số càng ít thì càng dồi dào nguồn lao động"}, "answer": "C"}, {"n": 158, "q": "Loại hình tạo việc làm được tạo ra cho người lao động tại chỗ làm việc và thông qua công việc đó họ có thu nhập lớn hơn mức thu nhập tối thiểu hiện hành và ổn định theo thời gian từ 3 năm trở lên được gọi là gì?", "options": {"A": "Tạo việc làm tuyệt đối", "B": "Tạo việc làm tương đối", "C": "Tạo việc làm ổn định", "D": "Tạo việc làm không ổn định"}, "answer": "C"}, {"n": 159, "q": "Loại hình tạo việc làm mà người lao động dù vẫn thực hiện công việc nhưng phải liên tục thay đổi vị trí làm việc thì được gọi là gì?", "options": {"A": "Tạo việc làm tuyệt đối", "B": "Tạo việc làm tương đối", "C": "Tạo việc làm ổn định", "D": "Tạo việc làm không ổn định"}, "answer": "D"}, {"n": 160, "q": "Hạn chế lớn nhất của lực lượng lao động ở Việt Nam là gì?", "options": {"A": "Trình độ chuyên môn, kĩ thuật chưa cao(GPT)", "B": "Thể lực và sức khỏe chưa tốt", "C": "Thiếu kĩ năng làm việc", "D": "Thiếu kinh nghiệm làm việc"}, "answer": "A"}, {"n": 161, "q": "Vì sao nguồn lao động nước ta dồi dào?", "options": {"A": "Số người trong độ tuổi quy định có khả năng tham gia lao động lớn", "B": "Số người đang làm việc trong ngành kinh tế lớn", "C": "Số người trẻ đang chuẩn bị tham gia làm việc trong các ngành kinh tế lớn", "D": "Số trẻ em chưa đến tuổi lao động lớn"}, "answer": "A"}, {"n": 162, "q": "Nguyên nhân chủ yếu khiến tỉ lệ thiếu việc làm ở nông thôn nước ta còn cao là vì?", "options": {"A": "Sản xuất nông nghiệp mang tính mùa vụ, hoạt động phi nông nghiệp còn hạn chế", "B": "Tỷ lệ lao động qua đào tạo ở nông thôn thấp", "C": "Lực lượng lao động tập trung quá đông ở khu vực nông thôn", "D": "Đầu tư khoa học kĩ thuật làm tăng năng suất lao động"}, "answer": "A"}, {"n": 163, "q": "Sự chuyển dịch cơ cấu lao động diễn ra nhanh hay chậm phụ thuộc vào các yếu tố nào?", "options": {"A": "Sự hấp dẫn của nghề nghiệp", "B": "Điều kiện làm việc", "C": "Cơ chế/chính sách của Đảng", "D": "Cả 3 phương án đều đúng"}, "answer": "D"}, {"n": 164, "q": "Trong cơ cấu lao động ngành công nghiệp, tỷ trọng lao động ngành công nghiệp chế biến và công nghiệp khai thác thay đổi như thế nào?", "options": {"A": "Tỷ trọng lao động ngành công nghiệp chế biến giảm, tỷ trọng lao động ngành công nghiệp khai thác tăng", "B": "Tỷ trọng lao động ngành công nghiệp chế biến tăng, tỷ trọng lao động ngành công nghiệp khai thác giảm", "C": "Tỷ trọng lao động cả hai ngành công nghiệp chế biến công nghiệp khai thác đều tăng", "D": "Tỷ trọng lao động cả hai ngành công nghiệp chế biến công nghiệp khai thác đều giảm"}, "answer": "B"}, {"n": 165, "q": "Trong cơ cấu lao động có việc làm ở nước ta phân theo trình độ chuyên môn kĩ thuật, thành phần chiếm tỉ trọng cao nhất là gì?", "options": {"A": "Có chứng chỉ sơ cấp", "B": "Trung cấp chuyên nghiệp", "C": "Cao đẳng, địa học, trên đại học", "D": "Chưa qua đào tạo"}, "answer": "D"}, {"n": 166, "q": "Hình thức nào sau đây không phải là dịch chuyển cơ cấu lao động theo vùng/ lãnh thổ?", "options": {"A": "Làm việc ở các nơi khác trong tỉnh/thành phố", "B": "Làm việc ở các nơi khác trong khu vực", "C": "Làm việc ở nước ngoài", "D": "Làm việc ngay gần khu vực sinh sống"}, "answer": "D"}, {"n": 167, "q": "Chuyển dịch cơ cấu lao động theo vùng/lãnh thổ thường gây ra sự thay đổi về điều gì?", "options": {"A": "Làm thay đổi môi trường làm việc/tính chất công việc/nơi sinh sống", "B": "Làm thay đổi trình độ học vấn", "C": "Làm thay đổi điều kiện sinh hoạt hàng ngày", "D": "Lam thay đổi chất lượng sống"}, "answer": "A"}, {"n": 114, "q": "Phần lớn dân cư nước ta hiện sống ở nông thôn là vì sao?", "options": {"A": "Nông nghiệp hiện là ngành kinh tế phát triển nhất", "B": "Điều kiện sống ở nông thôn cao hơn thành thị", "C": "Quá trình đô thị hóa diễn ra chậm", "D": "Có sự di dân từ thành thị về nông thôn"}, "answer": "C"}, {"n": 141, "q": "Quá trình đô thị hóa dẫn đến điều gì?", "options": {"A": "Số lượng việc làm giảm", "B": "Thu hút một lượng lớn lao động đến làm việc", "C": "Hình thành nên nhiều nhà máy, xí nghiệp, khu công nghiệp", "D": "Hình thành nhiều khu đô thị"}, "answer": "B"}, {"n": 168, "q": "Để thích ứng với sự thay đổi cơ cấu lao động theo vùng/lãnh thổ thì người lao động cần chuẩn bị những gì?", "options": {"A": "Sự cân bằng và ổn định về tâm lý", "B": "Sự thích nghi văn hóa", "C": "Sự hòa nhập trong các mối quan hệ xã hội", "D": "Cả 3 phương án đều đúng"}, "answer": "D"}, {"n": 169, "q": "Vấn đề nào không phải là nội dung của chuyển dịch cơ cấu lao động theo cấp bậc đào tạo?", "options": {"A": "Phát triển về số lượng và chất lượng các loại lao động theo bằng cấp", "B": "Chuyển dịch tỷ lệ giữa các loại lao động theo cấp bậc đào tạo", "C": "Sử dụng hiệu quả lao động theo bằng cấp", "D": "Khai thác số lao động dựa trên kinh nghiệm"}, "answer": "D"}, {"n": 170, "q": "Người trẻ thường có khả năng chuyển đổi nghề nghiệp lớn hơn được xem là yếu tố gì ảnh hưởng đến chuyển dịch cơ cấu lao động?", "options": {"A": "Giới tính của người lao động", "B": "Độ tuổi của người lao động", "C": "Trình độ giáo dục và đào tạo của người lao động", "D": "Thu nhập của người lao động"}, "answer": "B"}, {"n": 171, "q": "Nam giới thường có khả năng chuyển đổi nghề nghiệp lớn hơn được xem là yếu tố gì ảnh hưởng đến chuyển dịch cơ cấu lao động?", "options": {"A": "Giới tính của người lao động", "B": "Độ tuổi của người lao động", "C": "Trình độ giáo dục và đào tạo của người lao động", "D": "Thu nhập của người lao động"}, "answer": "A"}, {"n": 172, "q": "Những người lao động có trình độ giáo dục và đào tạo cao thường thuận lợi trong việc chuyển đổi nghề nghiệp lớn hơn được xem là yếu tố gì ảnh hưởng đến chuyển dịch cơ cấu lao động?", "options": {"A": "Giới tính của người lao động", "B": "Độ tuổi của người lao động", "C": "Trình độ giáo dục và đào tạo của người lao động", "D": "Thu nhập của người lao động"}, "answer": "C"}, {"n": 91, "q": "Các quốc gia phát triển hiện nay xem di chuyển lao động tại chỗ là sự đảm bảo cho mục tiêu gì?", "options": {"A": "Bế quan tỏa cảng", "B": "Hội nhập quốc tế", "C": "Giảm tỷ lệ thất nghiệp", "D": "Ly nông bất ly hương"}, "answer": "D"}, {"n": 96, "q": "Nguyên nhân lực đẩy \"chất xám\" giữa các quốc gia là gì?", "options": {"A": "Cơ chế, chính sách đãi ngộ người tài kém", "B": "Thu nhập cao hơn", "C": "Ứng dụng khoa học kỹ thuật và công nghệ cao, hiện đại", "D": "Môi trường học tập và làm việc tốt hơn"}, "answer": "A"}, {"n": 97, "q": "Nguyên nhân lực hút \"chất xám\" giữa các quốc gia là gì?", "options": {"A": "Bất ổn chính trị tại nước sở tại", "B": "Tình trạng nghèo đói tại nước sở tại", "C": "Cơ chế, chính sách đãi ngộ người tài kém", "D": "Môi trường làm việc tại nước sở tại tốt"}, "answer": "D"}, {"n": 173, "q": "Để giảm bớt tình trạng di dân tự do vào các đô thị, giải pháp chủ yếu và lâu dài là gì?", "options": {"A": "Phát triển và mở rộng hệ mạng lưới đô thị", "B": "Giảm tỷ suất gia tăng dân số ở nông thôn", "C": "Kiểm soát việc nhập hộ khẩu của dân nông thôn về thành phố", "D": "Xây dựng nông thôn mới, đa dạng hóa hoạt động kinh tế ở nông thôn"}, "answer": "D"}, {"n": 174, "q": "Nhận định nào dưới đây không đúng? Đô thị hóa tạo động lực cho sự tăng trưởng và phát triển kinh tế do các đô thị là:", "options": {"A": "Thị trường tiêu thụ sản phẩm hàng hóa lớn và đa dạng", "B": "Nơi có các trung tâm văn hóa, giáo dục, y tế lớn", "C": "Nơi có động lực lao động đông đảo, được đào tạo chuyên môn kĩ thuật", "D": "Nơi có cơ sở hạ tầng, vật chất kĩ thuật tốt (GPT)"}, "answer": "B"}, {"n": 175, "q": "Nhận định nào dưới đây không phải hậu quả của quá trình di chuyển lao động đã và đang gây ra?", "options": {"A": "Gây sức ép lên vấn đề giải quyết việc làm", "B": "Ô nhiễm môi trường.", "C": "An ninh, trật tự xã hội", "D": "Nâng cao đời sống người dân."}, "answer": "D"}, {"n": 176, "q": "Nhận định nào sau đây đúng với chuyển dịch cơ cấu lao động ở nước ta?", "options": {"A": "Chuyển dịch cơ cấu lao động góp phần thúc đẩy mạnh mẽ quá trình đô thị hóa", "B": "Chuyển dịch cơ cấu lao động là quá trình tách biệt với quá trình đô thị hóa", "C": "Chuyển dịch cơ cấu lao động làm hạn chế sự phát triển của quá trình đô thị hóa", "D": "Chuyển dịch cơ cấu lao động vừa thúc đẩy vừa hạn chế sự phát triển của quá trình đô thị hóa"}, "answer": "D"}, {"n": 93, "q": "Hình thức nào không phải là sự di chuyển lao động có kèm theo sự di cư?", "options": {"A": "Chuyển đổi công việc ngay trong cùng khu vực sinh sống", "B": "Di chuyển lao động từ nông thôn ra thành thị", "C": "Di chuyển lao động từ thành thị về nông thôn", "D": "Di chuyển lao động từ quốc gia này sang quốc gia khác"}, "answer": "A"}, {"n": 177, "q": "Nhận định nào dưới đây đúng khi nói di chuyển lao động ở Việt Nam?", "options": {"A": "Hoạt động của dân cư gắn với nông nghiệp", "B": "Xu hướng tăng nhanh dân số vùng nông thôn", "C": "Dân cư tập trung vào các thành phố lớn", "D": "Lối sống thành thị phổ biến"}, "answer": "C"}, {"n": 84, "q": "Những công việc hỗ trợ cho người sản xuất cả khi họ làm việc và không làm việc, tạo điều kiện cho họ có sức để làm việc tiếp thì gọi là hình thức lao động tái sản xuất gì?", "options": {"A": "Lao động tái sản xuất thu nhập", "B": "Lao động tái sản xuất sức lao động", "C": "Lao động tái sản xuất sinh học", "D": "Lao động tái sản xuất của cải vật chất"}, "answer": "B"}, {"n": 87, "q": "Quá trình phân công lao động ở Việt Nam gặp những rào cản gì?", "options": {"A": "Trình độ chuyên môn kỹ thuật của người lao động cao", "B": "Phần lớn lực lượng lao động là dân di cư nên không có sự ổn định về nhiều mặt", "C": "Phần lớn lao động đã được đào tạo nghề một cách bài bản", "D": "Phần lớn lao động được trang bị các kiến thức và kỹ năng làm việc"}, "answer": "B"}, {"n": 88, "q": "Quá trình tổ chức và phân công lại lực lượng lao động làm cho lực lượng lao động thay đổi theo không gian và thời gian về số lượng và chất lượng được gọi là gì?", "options": {"A": "Quan hệ lao động", "B": "Thị trường lao động", "C": "Phân công lao động", "D": "Di chuyển lao động"}, "answer": "D"}, {"n": 178, "q": "Nhờ có sự phân công lao động mà hàng hóa sản xuất ra như thế nào?", "options": {"A": "Tự sản tự tiêu", "B": "Tất cả các ngành cùng sản xuất một loại hàng hóa", "C": "Hàng hóa được lưu thông và trao đổi với nhau", "D": "Cả 3 phương án đều sai"}, "answer": "C"}, {"n": 179, "q": "Hệ quả của sự phân hóa giàu nghèo là gì?", "options": {"A": "Con em các gia đình giàu có thường có tâm lý ỷ lại, trông chờ", "B": "Con em các gia đình giàu có thường ít tập trung cho việc học hành", "C": "Con em các gia đình nghèo khó thường có ý chí học tập và vượt khó vươn lên", "D": "Cả 3 phương án đều đúng"}, "answer": "D"}, {"n": 180, "q": "Chất lượng của lực lượng lao động ở Việt Nam hiện nay như thế nào?", "options": {"A": "Chất lượng lao động nhìn chung còn thấp", "B": "Chất lượng lao động rất cao", "C": "Tỷ lệ lao động kỹ thuật cao chiếm đa số", "D": "Kỷ luật lao động của người Việt Nam đáp ứng yêu cầu quốc tế"}, "answer": "A"}, {"n": 181, "q": "Cơ hội tìm kiếm và thay đổi nghề nghiệp của cá nhân phụ thuộc vào yếu tố nào?", "options": {"A": "Sự bị động và ỷ lại", "B": "Ít mối quan hệ xã hội", "C": "Tính cơ động xã hội của cá nhân cao", "D": "Sự bảo thủ trong nhận thức"}, "answer": "C"}, {"n": 182, "q": "Những người thợ cắt tóc, thợ may tại nhà, giúp việc gia đình, xe ôm,… được gọi là lao động gì?", "options": {"A": "Lao động chính thức", "B": "Lao động hợp đồng", "C": "Lao động phi chính thức", "D": "Cả ba phương án đều đúng"}, "answer": "C"}, {"n": 105, "q": "Vì sao nói việc làm là một phạm trù kinh tế - xã hội?", "options": {"A": "Việc làm là một tập hợp các quan hệ của các cá nhân trong quá trình tham gia vào hoạt động lao động", "B": "Việc làm đóng vai trò quan trọng trong việc đảm bảo mức sống cho người lao động", "C": "Thiếu việc làm kéo dài sẽ hủy hoại khả năng lao động và ý chí làm việc của người lao động", "D": "Cả 3 phương án đều đúng"}, "answer": "D"}, {"n": 183, "q": "Để giải quyết vấn đề việc làm cho người lao dộng ở nước ta, hướng nào sau đây đạt hiệu quả cao nhất?", "options": {"A": "Phân bố lại dân cư và nguồn lao động", "B": "Thực hiện tốt chính sá ch dân số và kế hoạch hóa gia đình", "C": "Phát triển kinh tế, chú ý phát triển ngành dịch vụ", "D": "Đẩy mạng xuất khẩu lao động"}, "answer": "C"}, {"n": 101, "q": "Phạm trù lao động và việc làm giống nhau ở đặc điểm gì?", "options": {"A": "cùng phản ánh tính chất công việc", "B": "cùng phản ảnh đặc điểm công việc", "C": "cùng phản ánh dấu hiệu công việc", "D": "cùng phản ánh một hoạt động có ích của con người"}, "answer": "D"}, {"n": 102, "q": "Tạo việc làm là công việc như thế nào?", "options": {"A": "Hết sức dễ dàng", "B": "Hết sức thuận lợi", "C": "Hết sức khó khăn và thách thức", "D": "Cả 3 phương án đều sai"}, "answer": "C"}, {"n": 184, "q": "Biện pháp chủ yếu để giảm bớt tỉ lệ thất nghiệp ở khu vực thành thị nước ta là gì?", "options": {"A": "Đẩy mạnh công tác đào tạo để nâng cao chất lượng nguồn nhân lực", "B": "Phát triển các ngành công nghiệp và dịch vụ", "C": "Phân bố lại lao động trong phạm vi cả nước", "D": "Đẩy mạnh xuất khẩu lao động"}, "answer": "B"}, {"n": 185, "q": "Biện pháp chủ yếu để giảm bớt tỉ lệ thiếu việc làm ở khu vực nông thôn nước ta là gì?", "options": {"A": "Đa dạng hóa các hoạt động kinh tế ở nông thôn", "B": "Phân bố lại lao động trong phạm vi cả nước", "C": "Xuất khẩu lao động", "D": "Chuyển một số nhà máy từ thành thị về nông thôn"}, "answer": "A"}];
+let mode = "practice", order = [], idx = 0, picked = {}, checkedPractice = {}, startAt = null, timerInt = null, finished = false;
+const EXAM_SECONDS = 117 * 60;
+const LETTERS = ["A","B","C","D"];
+
+function shuffle(arr){ for(let i=arr.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]]; } return arr; }
+
+function startQuiz(subset){
+  mode = document.querySelector('input[name="mode"]:checked') ? document.querySelector('input[name="mode"]:checked').value : mode;
+  let qs = subset ? subset.slice() : DATA.slice();
+  if(!subset && document.getElementById('shuffleQ').checked) shuffle(qs);
+  order = qs.map(q => {
+    let opts = LETTERS.map(L => ({letter: L, text: q.options[L]}));
+    if(!subset && document.getElementById('shuffleA').checked) shuffle(opts);
+    return { n: q.n, q: q.q, note: q.note || "", options: opts, answerText: q.options[q.answer] };
+  });
+  idx = 0; picked = {}; checkedPractice = {}; finished = false;
+  document.getElementById('screen-start').classList.add('hidden');
+  document.getElementById('screen-result').classList.add('hidden');
+  document.getElementById('screen-quiz').classList.remove('hidden');
+  document.getElementById('btnSubmit').classList.toggle('hidden', mode !== 'exam');
+  startAt = Date.now();
+  clearInterval(timerInt); timerInt = setInterval(tick, 1000); tick();
+  render();
+}
+function tick(){
+  if(finished) return;
+  const el = Math.floor((Date.now()-startAt)/1000);
+  const t = document.getElementById('timer');
+  if(mode === 'exam'){
+    const left = Math.max(0, EXAM_SECONDS - el);
+    t.textContent = "⏱ Còn " + String(Math.floor(left/60)).padStart(2,'0') + ":" + String(left%60).padStart(2,'0');
+    if(left <= 0) submitQuiz();
+  } else {
+    t.textContent = "⏱ " + String(Math.floor(el/60)).padStart(2,'0') + ":" + String(el%60).padStart(2,'0');
+  }
+}
+function render(){
+  const item = order[idx];
+  document.getElementById('counter').textContent = "Câu " + (idx+1) + "/" + order.length + " (số gốc: câu " + item.n + ")";
+  document.getElementById('bar').style.width = ((idx+1)/order.length*100) + "%";
+  document.getElementById('qtext').textContent = item.q;
+  const box = document.getElementById('answers'); box.innerHTML = "";
+  item.options.forEach((o, i) => {
+    const b = document.createElement('button');
+    b.className = "ans";
+    b.innerHTML = '<span class="tag">' + LETTERS[i] + '.</span>' ;
+    b.appendChild(document.createTextNode(o.text));
+    if(picked[idx] === i) b.classList.add('sel');
+    if(mode === 'practice' && checkedPractice[idx]){
+      if(o.text === item.answerText) b.classList.add('right');
+      else if(picked[idx] === i) b.classList.add('wrong');
+    }
+    b.onclick = () => choose(i);
+    box.appendChild(b);
+  });
+  const fb = document.getElementById('feedback');
+  if(mode === 'practice' && checkedPractice[idx]){
+    const ok = picked[idx] !== undefined && item.options[picked[idx]].text === item.answerText;
+    fb.className = "feedback " + (ok ? "ok" : "bad");
+    fb.textContent = ok ? "Đúng rồi!" : "Chưa đúng. Đáp án đúng: " + item.answerText;
+  } else { fb.className = "feedback"; fb.textContent = ""; }
+  const nt = document.getElementById('qnote');
+  if(item.note && (mode === 'exam' || checkedPractice[idx])) { nt.style.display = "block"; nt.textContent = item.note; }
+  else if(item.note && mode === 'practice' && checkedPractice[idx]) { nt.style.display = "block"; nt.textContent = item.note; }
+  else { nt.style.display = "none"; }
+  document.getElementById('btnPrev').disabled = idx === 0;
+  document.getElementById('btnNext').disabled = idx === order.length - 1;
+  updateLive(); renderGrid();
+}
+function choose(i){
+  if(finished) return;
+  if(mode === 'practice' && checkedPractice[idx]) return;
+  picked[idx] = i;
+  if(mode === 'practice') checkedPractice[idx] = true;
+  render();
+}
+function updateLive(){
+  if(mode !== 'practice'){ document.getElementById('scoreLive').textContent = ""; return; }
+  let done = 0, right = 0;
+  order.forEach((it, i) => { if(checkedPractice[i]){ done++; if(picked[i] !== undefined && it.options[picked[i]].text === it.answerText) right++; } });
+  document.getElementById('scoreLive').textContent = done ? ("Đúng " + right + "/" + done) : "";
+}
+function go(d){ idx = Math.min(order.length-1, Math.max(0, idx + d)); render(); window.scrollTo({top:0, behavior:'smooth'}); }
+function toggleGrid(){ document.getElementById('grid').classList.toggle('hidden'); }
+function renderGrid(){
+  const g = document.getElementById('grid'); g.innerHTML = "";
+  order.forEach((it, i) => {
+    const b = document.createElement('button');
+    b.textContent = i + 1;
+    if(picked[i] !== undefined) b.classList.add('done');
+    if(i === idx) b.classList.add('cur');
+    b.onclick = () => { idx = i; render(); };
+    g.appendChild(b);
+  });
+}
+function submitQuiz(){
+  if(finished) return;
+  if(mode === 'practice'){ finish(); return; }
+  const un = order.length - Object.keys(picked).length;
+  if(un > 0 && !confirm("Bạn còn " + un + " câu chưa chọn đáp án. Nộp bài luôn nhé?")) return;
+  finish();
+}
+function finish(){
+  finished = true; clearInterval(timerInt);
+  let right = 0; const wrongIdx = [];
+  order.forEach((it, i) => {
+    const ok = picked[i] !== undefined && it.options[picked[i]].text === it.answerText;
+    if(ok) right++; else wrongIdx.push(i);
+  });
+  document.getElementById('screen-quiz').classList.add('hidden');
+  document.getElementById('screen-result').classList.remove('hidden');
+  document.getElementById('finalScore').textContent = right + "/" + order.length;
+  const pct = Math.round(right / order.length * 100);
+  document.getElementById('finalMsg').textContent = "Đúng " + pct + "%" + (wrongIdx.length ? " — xem lại " + wrongIdx.length + " câu sai ở dưới nhé." : " — xuất sắc, đúng hết!");
+  const btn = document.getElementById('btnRetryWrong');
+  btn.classList.toggle('hidden', wrongIdx.length === 0);
+  const rv = document.getElementById('review'); rv.innerHTML = wrongIdx.length ? "<h3 style='margin-bottom:6px;'>Các câu làm sai / chưa làm:</h3>" : "";
+  wrongIdx.forEach(i => {
+    const it = order[i];
+    const div = document.createElement('div'); div.className = "item";
+    const your = picked[i] === undefined ? "(chưa chọn)" : it.options[picked[i]].text;
+    div.innerHTML = "<b>Câu " + it.n + ":</b> " + it.q + "<br><span class='yours'>Bạn chọn: " + your + "</span><br><span class='correct'>Đáp án đúng: " + it.answerText + "</span>" + (it.note ? "<br><small style='color:#8a6d1a'>" + it.note + "</small>" : "");
+    rv.appendChild(div);
+  });
+  window.scrollTo({top:0});
+}
+function retryWrong(){
+  const wrongKeys = order.filter((it, i) => !(picked[i] !== undefined && it.options[picked[i]].text === it.answerText)).map(it => it.n + "|" + it.q);
+  const subset = DATA.filter(q => wrongKeys.includes(q.n + "|" + q.q));
+  mode = 'practice';
+  startQuiz(subset);
+}
+</script>
+</body>
+</html>
